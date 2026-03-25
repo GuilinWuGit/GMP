@@ -12,7 +12,7 @@
 % 输出：
 %   - 统计报告：成功率、约束满足率、失败原因分析
 %   - 可视化：约束满足情况、失败用例分析、统计图表
-%   - 保存结果到 PaperSec5_2_DynamicFeasibilityResults.mat
+%   - 保存结果到 PaperSec5_2_DynamicFeasibilityValidation_Results.mat
 
 clear; clc; close all;
 
@@ -1632,7 +1632,7 @@ end
 %% ================= 7. 保存验证结果 =================
 fprintf('[Step 7] Saving dynamic feasibility validation results ...\n');
 
-saveFile = fullfile(thisDir, 'PaperSec5_2_DynamicFeasibilityResults.mat');
+saveFile = fullfile(thisDir, 'PaperSec5_2_DynamicFeasibilityValidation_Results.mat');
 
 % 保存验证结果和相关配置
 step2_results = struct();
