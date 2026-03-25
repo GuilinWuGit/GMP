@@ -1,7 +1,7 @@
-% PaperSec5_Step3_GeometricConflictResolutionValidation - Section 5 Step 3: Geometric Conflict Resolution
+% PaperSec5_3_GeometricConflictResolutionValidation - Section 5 Step 3: Geometric Conflict Resolution
 %
-% 障碍物来源：PaperSec5_Step1_ExperimentSetup.mat 中 obstacle_configs 的 level1 / level2 / level3（由
-%   PaperSec5_Step1_ExperimentSetup.m 第 [4] 节定义）；本脚本内修改 selectedObstacleLevel 即可切换，
+% 障碍物来源：PaperSec5_1_ExperimentSetup.mat 中 obstacle_configs 的 level1 / level2 / level3（由
+%   PaperSec5_1_ExperimentSetup.m 第 [4] 节定义）；本脚本内修改 selectedObstacleLevel 即可切换，
 %   无需在本脚本内再生成随机障碍物。
 %
 % 功能：
@@ -31,9 +31,9 @@ srcDir   = fullfile(projRoot, 'src');
 addpath(srcDir);
 
 % 加载 Step 1 的配置
-setupFile = fullfile(thisDir, 'PaperSec5_Step1_ExperimentSetup.mat');
+setupFile = fullfile(thisDir, 'PaperSec5_1_ExperimentSetup.mat');
 if ~exist(setupFile, 'file')
-    error('PaperSec5_Step1_ExperimentSetup.mat not found. Please run PaperSec5_Step1_ExperimentSetup.m first.');
+    error('PaperSec5_1_ExperimentSetup.mat not found. Please run PaperSec5_1_ExperimentSetup.m first.');
 end
 load(setupFile, 'section5_setup');
 
@@ -169,13 +169,13 @@ end
 fprintf('  ✓ Planner initialized\n\n');
 
 %% ================= 4. 从 Step1 加载障碍物（level1 / level2 / level3）=================
-fprintf('[Step 4] Loading obstacles from PaperSec5_Step1_ExperimentSetup (Step1) ...\n');
+fprintf('[Step 4] Loading obstacles from PaperSec5_1_ExperimentSetup (Step1) ...\n');
 
 xRange = workspace.xRange;
 yRange = workspace.yRange;
 zRange = workspace.zRange;
 
-% 与 PaperSec5_Step1_ExperimentSetup [4] 中 obstacle_configs 字段一致（须先运行 Step1 生成 mat）
+% 与 PaperSec5_1_ExperimentSetup [4] 中 obstacle_configs 字段一致（须先运行 Step1 生成 mat）
 selectedObstacleLevel = 'level1';
 
 validLevels = {'level1', 'level2', 'level3'};
@@ -184,8 +184,8 @@ if ~ismember(selectedObstacleLevel, validLevels)
 end
 if ~isfield(section5_setup, 'obstacle_configs') || ...
         ~isfield(section5_setup.obstacle_configs, selectedObstacleLevel)
-    error(['PaperSec5_Step1_ExperimentSetup.mat is missing obstacle_configs.%s. ', ...
-        'Re-run PaperSec5_Step1_ExperimentSetup.m to regenerate (level1/2/3 saved in [4]).'], ...
+    error(['PaperSec5_1_ExperimentSetup.mat is missing obstacle_configs.%s. ', ...
+        'Re-run PaperSec5_1_ExperimentSetup.m to regenerate (level1/2/3 saved in [4]).'], ...
         selectedObstacleLevel);
 end
 
@@ -689,7 +689,7 @@ fig4 = figure('Name', sprintf('Figure 4: %s - Time Parameterization Results', le
                 v_v_min_stage3 = constraints.stage3.v_v_min;
                 v_v_max_stage3 = constraints.stage3.v_v_max;
             else
-                error('Step3: constraints.stage3 not found in PaperSec5_Step1_ExperimentSetup.mat. Please run Step1 setup again.');
+                error('Step3: constraints.stage3 not found in PaperSec5_1_ExperimentSetup.mat. Please run Step1 setup again.');
             end
 
             tArr = trajDyn.t(:);
@@ -767,7 +767,7 @@ fig4 = figure('Name', sprintf('Figure 4: %s - Time Parameterization Results', le
                 a_h_max_stage3 = constraints.stage3.a_h_max;
                 a_v_max_stage3 = constraints.stage3.a_v_max;
             else
-                error('Step3: constraints.stage3 not found in PaperSec5_Step1_ExperimentSetup.mat. Please run Step1 setup again.');
+                error('Step3: constraints.stage3 not found in PaperSec5_1_ExperimentSetup.mat. Please run Step1 setup again.');
             end
 
             a_forward = zeros(Ntr, 1);

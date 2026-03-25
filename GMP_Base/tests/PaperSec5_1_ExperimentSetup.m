@@ -1,4 +1,4 @@
-% PaperSec5_Step1_ExperimentSetup - Section 5 实验验证 · Step 1：集中配置并生成 PaperSec5_Step1_ExperimentSetup.mat
+% PaperSec5_1_ExperimentSetup - Section 5 实验验证 · Step 1：集中配置并生成 PaperSec5_1_ExperimentSetup.mat
 %
 % 脚本内章节顺序（与下方 %% 分节及 fprintf [n] 一致）：
 %   [0] 路径与依赖（addpath）
@@ -13,9 +13,9 @@
 %   [9] 择优函数 selectionFunctional
 %   [10] 碰撞检测器 collisionDetector
 %   [11] 重构策略 + geometricConflict（与 GMPGeometricConflictOrchestrator 对齐）
-%   [12] 保存 PaperSec5_Step1_ExperimentSetup.mat
+%   [12] 保存 PaperSec5_1_ExperimentSetup.mat
 %
-% 输出：PaperSec5_Step1_ExperimentSetup.mat（供 Step2 / Step3 等加载）
+% 输出：PaperSec5_1_ExperimentSetup.mat（供 Step2 / Step3 等加载）
 % 用法：在 MATLAB 中运行本脚本后，再运行后续测试脚本。
 
 clear; clc; close all;
@@ -710,10 +710,10 @@ fprintf('  ✓ geometricConflict (orchestrator): backtrackStepM=%.1f m (same as 
 fprintf('\n');
 
 
-%% ================= [12] 保存 PaperSec5_Step1_ExperimentSetup.mat =================
+%% ================= [12] 保存 PaperSec5_1_ExperimentSetup.mat =================
 fprintf('[12] Saving Configuration\n');
 
-saveFile = fullfile(thisDir, 'PaperSec5_Step1_ExperimentSetup.mat');
+saveFile = fullfile(thisDir, 'PaperSec5_1_ExperimentSetup.mat');
 
 % 将所有设置保存到结构体
 section5_setup = struct();
@@ -761,14 +761,14 @@ fprintf('      - geometricConflict (maxIterations / maxBacktrackDepth / backtrac
 fprintf('\n');
 
 %% ================= 完成 =================
-% 对应章节 [1]～[12] 已全部执行；后续步骤请加载 PaperSec5_Step1_ExperimentSetup.mat。
+% 对应章节 [1]～[12] 已全部执行；后续步骤请加载 PaperSec5_1_ExperimentSetup.mat。
 fprintf('========================================\n');
 fprintf('Step 1 Setup Complete!\n');
 fprintf('========================================\n');
 fprintf('\n');
 fprintf('Next steps:\n');
-fprintf('  1. Run PaperSec5_Step2_DynamicFeasibilityValidation.m to execute validation tests\n');
-fprintf('  2. Use the saved PaperSec5_Step1_ExperimentSetup.mat file for all subsequent steps\n');
+fprintf('  1. Run PaperSec5_2_DynamicFeasibilityValidation.m to execute validation tests\n');
+fprintf('  2. Use the saved PaperSec5_1_ExperimentSetup.mat file for all subsequent steps\n');
 fprintf('\n');
 
 %% ================= 本地函数：障碍物与工作空间 =================
