@@ -1614,7 +1614,7 @@ if isempty(result_3_3.bestScaleT) || ~isscalar(result_3_3.bestScaleT) || result_
 end
 
 % 保存到 mat 文件
-saveFile = fullfile(thisDir, 'result_3_3_trajectory.mat');
+saveFile = fullfile(thisDir, 'PaperSec3_3_TimeParameterizedTrajectory.mat');
 save(saveFile, 'result_3_3', '-v7.3');
 fprintf('  ✓ Saved to: %s\n', saveFile);
 fprintf('    Saved fields: path_ideal (%d points), trajectory, xStart, xGoal, bestScaleT=%.2f, startPos, goalPos, startVel, goalVel, obstacleBox, workspaceX/Y/Z, L_ref\n', ...

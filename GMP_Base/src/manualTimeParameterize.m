@@ -220,7 +220,7 @@ function traj = manualTimeParameterize(path, xStart, xGoal)
         end
     end
     
-    % 构建轨迹结构（与 Section_3_3.m 保持一致）
+    % 构建轨迹结构（与 PaperSec3_3_GuidedMorphologyConstruction.m 保持一致）
     % 注意：必须用“纯数组”字段构建，否则 struct('states', cell_array, ...) 会按 cell 维度展开成结构体数组
     traj = struct(...
         'p', path, ...               % 位置数组 [Ns×3]

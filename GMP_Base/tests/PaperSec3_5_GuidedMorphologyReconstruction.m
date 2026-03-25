@@ -39,13 +39,13 @@ srcDir   = fullfile(projRoot, 'src');
 addpath(srcDir);
 
 % 加载 3.2 节的初始化结果，获取与 3.3 一致的约束集合和规划器参数
-initFile = fullfile(thisDir, 'result_3_2.mat');
+initFile = fullfile(thisDir, 'PaperSec3_2_Initialization.mat');
 if ~exist(initFile, 'file')
-    error('result_3_2.mat 未找到，请先运行 Section_3_2.m 完成统一初始化。');
+    error('PaperSec3_2_Initialization.mat 未找到，请先运行 PaperSec3_2_Initialization.m 完成统一初始化。');
 end
 load(initFile, 'init');
 if ~isfield(init, 'section3_3')
-    error('init.section3_3 缺失，请检查 Section_3_2.m 是否已更新并重新运行。');
+    error('init.section3_3 缺失，请检查 PaperSec3_2_Initialization.m 是否已更新并重新运行。');
 end
 params3_3 = init.section3_3;
 
@@ -63,7 +63,7 @@ planner = GMPPlanner( ...
     'maxClimbRate', params3_3.planner_maxClimbRate, ...
     'stepSize',     params3_3.planner_stepSize);
 
-% Stage 3 约束参数（与 Section_3_3.m 完全一致，从 params3_3 读取）
+% Stage 3 约束参数（与 PaperSec3_3_GuidedMorphologyConstruction.m 完全一致，从 params3_3 读取）
 % 速度约束：在航迹坐标系下对三个速度分量分别给出限制
 v_f_min_stage3 = params3_3.v_f_min_stage3;           % 前向（切向）速度下限 v_{x_f,min} (m/s)
 v_f_max_stage3 = params3_3.v_f_max_stage3;           % 前向（切向）速度上限 v_{x_f,max} (m/s)
@@ -81,7 +81,7 @@ posTol_stage3   = params3_3.posTol_stage3;          % 端点位置容差 (m)
 velTol_stage3   = params3_3.velTol_stage3;          % 端点速度容差 (m/s)
 
 fprintf('=== Show_Steps_3_5: Guided Morphology Reconstruction Demo ===\n');
-fprintf('  Stage 3 constraints (aligned with Section_3_3.m):\n');
+fprintf('  Stage 3 constraints (aligned with PaperSec3_3_GuidedMorphologyConstruction.m):\n');
 fprintf('    Velocity: v_f \\in [%.1f, %.1f] m/s, |v_h| \\le %.1f m/s, v_v \\in [%.1f, %.1f] m/s\n', ...
     v_f_min_stage3, v_f_max_stage3, v_h_max_stage3, v_v_min_stage3, v_v_max_stage3);
 fprintf('    Acceleration: |a_f| \\le %.2f m/s^2, |a_h| \\le %.2f m/s^2, |a_v| \\le %.2f m/s^2\n', ...
@@ -92,7 +92,7 @@ fprintf('    Endpoint tolerance: posTol=%.1f m, velTol=%.1f m/s\n', posTol_stage
 fprintf('\n[Step 1] Loading start/goal states (prefer 3.4, fallback to 3.3) ...\n');
 
 % 先尝试从3.4节加载（如果3.4节保存了这些信息）
-saveFile_3_4_preview = fullfile(thisDir, 'result_3_4_trajectory.mat');
+saveFile_3_4_preview = fullfile(thisDir, 'PaperSec3_4_GeometricConflictDetectionResults.mat');
 if exist(saveFile_3_4_preview, 'file')
     load(saveFile_3_4_preview, 'result_3_4');
     if isfield(result_3_4, 'xStart') && ~isempty(result_3_4.xStart) ...
@@ -108,7 +108,7 @@ if exist(saveFile_3_4_preview, 'file')
             startPos, goalPos);
     else
         % 如果3.4节没有保存，从3.3节加载
-        saveFile = fullfile(thisDir, 'result_3_3_trajectory.mat');
+        saveFile = fullfile(thisDir, 'PaperSec3_3_TimeParameterizedTrajectory.mat');
         if exist(saveFile, 'file')
             load(saveFile, 'result_3_3');
             xStart = result_3_3.xStart;
@@ -124,7 +124,7 @@ if exist(saveFile_3_4_preview, 'file')
     end
 else
     % 如果3.4节文件不存在，从3.3节加载
-    saveFile = fullfile(thisDir, 'result_3_3_trajectory.mat');
+    saveFile = fullfile(thisDir, 'PaperSec3_3_TimeParameterizedTrajectory.mat');
     if exist(saveFile, 'file')
         load(saveFile, 'result_3_3');
         xStart = result_3_3.xStart;
@@ -147,10 +147,10 @@ end
 fprintf('\n[Step 2] Loading all information from 3.4 (no recomputation) ...\n');
 % 所有信息都从3.4节加载，不重新计算任何东西
 
-% 从 result_3_4_trajectory.mat 加载 3.4 节已经计算好的所有数据
-saveFile_3_4 = fullfile(thisDir, 'result_3_4_trajectory.mat');
+% 从 PaperSec3_4_GeometricConflictDetectionResults.mat 加载 3.4 节已经计算好的所有数据
+saveFile_3_4 = fullfile(thisDir, 'PaperSec3_4_GeometricConflictDetectionResults.mat');
 if ~exist(saveFile_3_4, 'file')
-    error('result_3_4_trajectory.mat not found. Please run Show_Steps_3_4.m first to generate the data.');
+    error('PaperSec3_4_GeometricConflictDetectionResults.mat not found. Please run Show_Steps_3_4.m first to generate the data.');
 end
 
 load(saveFile_3_4, 'result_3_4');
@@ -272,7 +272,7 @@ if isfield(result_3_4, 'contourPoints3D') && ~isempty(result_3_4.contourPoints3D
         end
     end
 else
-    error('contourPoints3D not found in result_3_4_trajectory.mat. Please ensure Show_Steps_3_4.m saved the contour.');
+    error('contourPoints3D not found in PaperSec3_4_GeometricConflictDetectionResults.mat. Please ensure Show_Steps_3_4.m saved the contour.');
 end
 
 % 加载碰撞点信息（用于图1的投影平面）
@@ -325,7 +325,7 @@ if isfield(result_3_4, 'L_ref') && ~isempty(result_3_4.L_ref)
     fprintf('  ✓ Loaded L_ref from 3.4: %.0f m\n', L_ref);
 else
     % 尝试从3.3节加载
-    saveFile_3_3 = fullfile(thisDir, 'result_3_3_trajectory.mat');
+    saveFile_3_3 = fullfile(thisDir, 'PaperSec3_3_TimeParameterizedTrajectory.mat');
     if exist(saveFile_3_3, 'file')
         try
             load(saveFile_3_3, 'result_3_3');
@@ -351,7 +351,7 @@ if isfield(result_3_4, 'workspaceX') && isfield(result_3_4, 'workspaceY') && isf
         workspaceX(1), workspaceX(2), workspaceY(1), workspaceY(2), workspaceZ(1), workspaceZ(2));
 else
     % 尝试从3.3节加载
-    saveFile_3_3 = fullfile(thisDir, 'result_3_3_trajectory.mat');
+    saveFile_3_3 = fullfile(thisDir, 'PaperSec3_3_TimeParameterizedTrajectory.mat');
     if exist(saveFile_3_3, 'file')
         try
             load(saveFile_3_3, 'result_3_3');
@@ -606,7 +606,7 @@ fprintf('  ✓ Saved reconstruction strategy configuration\n');
 
 % 保存scaleT（如果3.3节有保存，加载它；否则为[]，表示使用默认方法）
 result_3_5.scaleT = [];
-saveFile_3_3 = fullfile(thisDir, 'result_3_3_trajectory.mat');
+saveFile_3_3 = fullfile(thisDir, 'PaperSec3_3_TimeParameterizedTrajectory.mat');
 if exist(saveFile_3_3, 'file')
     try
         load(saveFile_3_3, 'result_3_3');
@@ -640,7 +640,7 @@ if exist('debugInfo', 'var') && ~isempty(debugInfo)
     fprintf('  ✓ Saved reference path segments (path1, path2) and their info for 3.6\n');
 end
 
-saveFile_3_5 = fullfile(thisDir, 'result_3_5_trajectory.mat');
+saveFile_3_5 = fullfile(thisDir, 'PaperSec3_5_GuidedMorphologyReconstructionResults.mat');
 save(saveFile_3_5, 'result_3_5', '-v7.3');
 fprintf('  Saved to: %s\n', saveFile_3_5);
 

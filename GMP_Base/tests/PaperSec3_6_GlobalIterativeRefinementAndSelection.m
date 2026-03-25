@@ -64,10 +64,10 @@ fprintf('========================================\n\n');
 fprintf('[Step 1] Loading results from Section 3.5...\n');
 
 thisDir = fileparts(mfilename('fullpath'));
-saveFile_3_5 = fullfile(thisDir, 'result_3_5_trajectory.mat');
+saveFile_3_5 = fullfile(thisDir, 'PaperSec3_5_GuidedMorphologyReconstructionResults.mat');
 
 if ~exist(saveFile_3_5, 'file')
-    error('Cannot find result_3_5_trajectory.mat. Please run Show_Steps_3_5.m first.');
+    error('Cannot find PaperSec3_5_GuidedMorphologyReconstructionResults.mat. Please run Show_Steps_3_5.m first.');
 end
 
 load(saveFile_3_5, 'result_3_5');
@@ -88,7 +88,7 @@ goalVel = result_3_5.goalVel;
 safetyDistanceXY = result_3_5.safetyDistanceXY;
 
 % 从3.3节加载时间参数化轨迹（包含完整状态：位置+速度）
-saveFile_3_3 = fullfile(thisDir, 'result_3_3_trajectory.mat');
+saveFile_3_3 = fullfile(thisDir, 'PaperSec3_3_TimeParameterizedTrajectory.mat');
 trajectory_initial = [];
 if exist(saveFile_3_3, 'file')
     load(saveFile_3_3, 'result_3_3');
@@ -116,28 +116,28 @@ fprintf('    Current state position: [%.1f, %.1f, %.1f]\n', ...
 fprintf('    Control point position: [%.1f, %.1f, %.1f]\n', ...
     finalControlPoint.position(1), finalControlPoint.position(2), finalControlPoint.position(3));
 
-%% ================= 步骤2：从 Section_3_2.m 加载统一参数 =================
-fprintf('\n[Step 2] Loading unified parameters from Section_3_2.m...\n');
+%% ================= 步骤2：从 PaperSec3_2_Initialization.m 加载统一参数 =================
+fprintf('\n[Step 2] Loading unified parameters from PaperSec3_2_Initialization.m...\n');
 
 % 加载 3.2 节的初始化结果，获取与 3.3 一致的约束集合和规划器参数
-initFile = fullfile(thisDir, 'result_3_2.mat');
+initFile = fullfile(thisDir, 'PaperSec3_2_Initialization.mat');
 if ~exist(initFile, 'file')
-    error('result_3_2.mat 未找到，请先运行 Section_3_2.m 完成统一初始化。');
+    error('PaperSec3_2_Initialization.mat 未找到，请先运行 PaperSec3_2_Initialization.m 完成统一初始化。');
 end
 load(initFile, 'init');
 if ~isfield(init, 'section3_3')
-    error('init.section3_3 缺失，请检查 Section_3_2.m 是否已更新并重新运行。');
+    error('init.section3_3 缺失，请检查 PaperSec3_2_Initialization.m 是否已更新并重新运行。');
 end
 params3_3 = init.section3_3;
 
 % 使用与 3.3 完全一致的参数
-fprintf('  ✓ Loaded params3_3 from Section_3_2.m\n');
+fprintf('  ✓ Loaded params3_3 from PaperSec3_2_Initialization.m\n');
 
 %% ================= 步骤3：设置工作空间和障碍物 =================
 fprintf('\n[Step 3] Setting up workspace and obstacles...\n');
 
 % 从3.4节加载障碍物信息
-saveFile_3_4 = fullfile(thisDir, 'result_3_4_trajectory.mat');
+saveFile_3_4 = fullfile(thisDir, 'PaperSec3_4_GeometricConflictDetectionResults.mat');
 if exist(saveFile_3_4, 'file')
     load(saveFile_3_4, 'result_3_4');
     if isfield(result_3_4, 'obstacleCenter') && isfield(result_3_4, 'obstacleSize')
@@ -156,7 +156,7 @@ else
     fprintf('  ⚠ Using default obstacle\n');
 end
 
-% 工作空间范围（从 params3_3 读取，与 Section_3_3.m 保持一致）
+% 工作空间范围（从 params3_3 读取，与 PaperSec3_3_GuidedMorphologyConstruction.m 保持一致）
 workspaceX = params3_3.workspaceX;
 workspaceY = params3_3.workspaceY;
 workspaceZ = params3_3.workspaceZ;
@@ -198,7 +198,7 @@ fprintf('  Total candidate paths to generate: %d\n', length(backtrackDepths));
 %% ================= 步骤4：生成不同回溯深度的候选路径 =================
 fprintf('\n[Step 4] Generating candidate paths for different backtrack depths...\n');
 
-% 创建规划器（使用 params3_3 的配置，与 Section_3_3.m 完全一致）
+% 创建规划器（使用 params3_3 的配置，与 PaperSec3_3_GuidedMorphologyConstruction.m 完全一致）
 planner = GMPPlanner( ...
     'vCruise',      params3_3.planner_vCruise, ...
     'vMin',         params3_3.planner_vMin, ...
@@ -207,7 +207,7 @@ planner = GMPPlanner( ...
     'nZMax',        params3_3.planner_nZMax, ...
     'maxClimbRate', params3_3.planner_maxClimbRate, ...
     'stepSize',     params3_3.planner_stepSize);
-fprintf('  ✓ Created planner with params3_3 configuration (aligned with Section_3_3.m)\n');
+fprintf('  ✓ Created planner with params3_3 configuration (aligned with PaperSec3_3_GuidedMorphologyConstruction.m)\n');
 fprintf('    Planner parameters: vMin=%.1f, vMax=%.1f, vCruise=%.1f, nYMax=%.1f, nZMax=%.1f, maxClimbRate=%.1f, stepSize=%.1f\n', ...
     planner.cfg.vMin, planner.cfg.vMax, planner.cfg.vCruise, planner.cfg.nYMax, planner.cfg.nZMax, planner.cfg.maxClimbRate, planner.cfg.stepSize);
 fprintf('    Computed vzMax = min(g*nZMax, maxClimbRate) = min(%.2f, %.1f) = %.2f m/s\n', ...
@@ -260,27 +260,27 @@ pathStates = cell(N_path, 1);  % 存储每个点的完整状态 [1×6]: [pos, ve
 
 % 验证时间参数化轨迹是否可用
 if isempty(trajectory_initial)
-    error(['时间参数化轨迹为空！请确保 Section_3_3.m 已运行并保存了 trajectory。\n' ...
+    error(['时间参数化轨迹为空！请确保 PaperSec3_3_GuidedMorphologyConstruction.m 已运行并保存了 trajectory。\n' ...
            '回溯时需要使用已飞过轨迹上每个点的完整状态（位置+速度），不能从路径切向量和巡航速度构造。']);
 end
 
 if ~isfield(trajectory_initial, 'p')
-    error(['时间参数化轨迹缺少位置信息 (p)！请检查 Section_3_3.m 是否正确保存了 trajectory。']);
+    error(['时间参数化轨迹缺少位置信息 (p)！请检查 PaperSec3_3_GuidedMorphologyConstruction.m 是否正确保存了 trajectory。']);
 end
 
 if size(trajectory_initial.p, 1) ~= N_path
     error(['时间参数化轨迹的点数 (%d) 与路径点数 (%d) 不匹配！\n' ...
-           '请确保 Section_3_3.m 保存的 trajectory 与 path_initial 对应。'], ...
+           '请确保 PaperSec3_3_GuidedMorphologyConstruction.m 保存的 trajectory 与 path_initial 对应。'], ...
           size(trajectory_initial.p, 1), N_path);
 end
 
 if ~isfield(trajectory_initial, 'v_vec')
-    error(['时间参数化轨迹缺少速度信息 (v_vec)！请检查 Section_3_3.m 是否正确保存了 trajectory。']);
+    error(['时间参数化轨迹缺少速度信息 (v_vec)！请检查 PaperSec3_3_GuidedMorphologyConstruction.m 是否正确保存了 trajectory。']);
 end
 
 if size(trajectory_initial.v_vec, 1) ~= N_path
     error(['时间参数化轨迹的速度点数 (%d) 与路径点数 (%d) 不匹配！\n' ...
-           '请确保 Section_3_3.m 保存的 trajectory 与 path_initial 对应。'], ...
+           '请确保 PaperSec3_3_GuidedMorphologyConstruction.m 保存的 trajectory 与 path_initial 对应。'], ...
           size(trajectory_initial.v_vec, 1), N_path);
 end
 
@@ -294,7 +294,7 @@ for i = 1:N_path
 end
 fprintf('    ✓ Constructed %d path states (each with position + velocity)\n', N_path);
 
-% scaleT候选集合（从 params3_3 读取，与 Section_3_3.m 完全一致）
+% scaleT候选集合（从 params3_3 读取，与 PaperSec3_3_GuidedMorphologyConstruction.m 完全一致）
 scaleFactors = params3_3.scaleFactors;
 fprintf('  ✓ scaleFactors: %s\n', mat2str(scaleFactors));
 
@@ -316,7 +316,7 @@ bestFeasibilityAnalysis = cell(length(backtrackDepths), 1);
 timeParamTrajectories_k0 = {};
 validScaleT_mask_k0 = [];
 
-% Stage 3 约束阈值（从 params3_3 读取，与 Section_3_3.m 完全一致）
+% Stage 3 约束阈值（从 params3_3 读取，与 PaperSec3_3_GuidedMorphologyConstruction.m 完全一致）
 % 速度约束：在航迹坐标系下对三个速度分量分别给出限制
 v_f_min_stage3 = params3_3.v_f_min_stage3;
 v_f_max_stage3 = params3_3.v_f_max_stage3;
@@ -333,12 +333,12 @@ a_v_max_stage3 = params3_3.a_v_max_stage3;
 posTol_stage3   = params3_3.posTol_stage3;
 velTol_stage3   = params3_3.velTol_stage3;
 
-% 选择函数权重（从 params3_3 读取，与 Section_3_3.m 完全一致）
+% 选择函数权重（从 params3_3 读取，与 PaperSec3_3_GuidedMorphologyConstruction.m 完全一致）
 lambda_M = params3_3.lambda_M;
 lambda_E = params3_3.lambda_E;
 lambda_T = params3_3.lambda_T;
 
-fprintf('  ✓ Stage 3 constraints (aligned with Section_3_3.m):\n');
+fprintf('  ✓ Stage 3 constraints (aligned with PaperSec3_3_GuidedMorphologyConstruction.m):\n');
 fprintf('    Velocity: v_f \\in [%.1f, %.1f] m/s, |v_h| \\le %.1f m/s, v_v \\in [%.1f, %.1f] m/s\n', ...
     v_f_min_stage3, v_f_max_stage3, v_h_max_stage3, v_v_min_stage3, v_v_max_stage3);
 fprintf('    Acceleration: |a_f| \\le %.2f m/s^2, |a_h| \\le %.2f m/s^2, |a_v| \\le %.2f m/s^2\n', ...
@@ -612,7 +612,7 @@ for idx = 1:length(backtrackDepths)
             % 计算约束满足率（与3.3节保持一致，使用航迹坐标系下的三分量约束）
             % 必须先进行时间参数化，然后基于时间参数化后的轨迹进行约束检查和选择函数计算
             try
-                % 对完整路径进行时间参数化（使用与 Section_3_3.m 相同的手动时间参数化方法）
+                % 对完整路径进行时间参数化（使用与 PaperSec3_3_GuidedMorphologyConstruction.m 相同的手动时间参数化方法）
                 % fullPath 的起点和终点状态：
                 %   - 起点：对于 k=0，是 path_initial(1, :)（原始路径起点）；对于 k>0，是 path_initial(1, :)（回溯点之前的部分）
                 %   - 终点：xGoal(1:3)
@@ -641,7 +641,7 @@ for idx = 1:length(backtrackDepths)
                 fprintf('end: pos=[%.1f,%.1f,%.1f], vel=[%.2f,%.2f,%.2f] (mag=%.2f m/s)... ', ...
                     fullPath_end_state(1), fullPath_end_state(2), fullPath_end_state(3), ...
                     fullPath_end_state(4), fullPath_end_state(5), fullPath_end_state(6), norm(fullPath_end_state(4:6)));
-                fprintf('(使用与 Section_3_3.m 相同的手动时间参数化，保证端点约束满足)\n');
+                fprintf('(使用与 PaperSec3_3_GuidedMorphologyConstruction.m 相同的手动时间参数化，保证端点约束满足)\n');
                 traj_full = manualTimeParameterize(fullPath, fullPath_start_state, fullPath_end_state);
                 % 严格检查时间参数化结果的格式，只接受单一结构体 + 必要字段
                 if ~isstruct(traj_full) || numel(traj_full) ~= 1 ...
@@ -887,13 +887,13 @@ for idx = 1:length(backtrackDepths)
                     end
                     traj_struct.omega = omega;  % 添加到trajectory结构体中
 
-                    % 计算选择函数的原始代价（与 Section_3_3.m 完全一致）
+                    % 计算选择函数的原始代价（与 PaperSec3_3_GuidedMorphologyConstruction.m 完全一致）
                     % M_raw: 机动性裕度积分（使用与3.3节相同的参数）
                     planner_vMin = planner.cfg.vMin;
                     planner_vMax = planner.cfg.vMax;
-                    aMax_stage3_for_M = max([a_f_max_stage3, a_h_max_stage3, a_v_max_stage3]);  % 三个加速度上限的最大值（与 Section_3_3.m 一致）
-                    planner_nYMax = planner.cfg.nYMax;  % 直接使用规划器配置（与 Section_3_3.m 一致）
-                    planner_nZMax = planner.cfg.nZMax;  % 直接使用规划器配置（与 Section_3_3.m 一致）
+                    aMax_stage3_for_M = max([a_f_max_stage3, a_h_max_stage3, a_v_max_stage3]);  % 三个加速度上限的最大值（与 PaperSec3_3_GuidedMorphologyConstruction.m 一致）
+                    planner_nYMax = planner.cfg.nYMax;  % 直接使用规划器配置（与 PaperSec3_3_GuidedMorphologyConstruction.m 一致）
+                    planner_nZMax = planner.cfg.nZMax;  % 直接使用规划器配置（与 PaperSec3_3_GuidedMorphologyConstruction.m 一致）
 
                     M_raw = computeManeuverabilityMargin(traj_struct, dt, ...
                         planner_vMin, planner_vMax, aMax_stage3_for_M, planner_nYMax, planner_nZMax);

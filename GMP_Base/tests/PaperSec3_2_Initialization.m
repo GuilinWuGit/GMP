@@ -100,7 +100,7 @@ params3_3.workspaceY = [0, 2000];
 params3_3.workspaceZ = [0, 2000];
 params3_3.L_ref      = 2000;
 
-% 起点/终点位置与速度（与 Section_3_3.m 保持一致）
+% 起点/终点位置与速度（与 PaperSec3_3_GuidedMorphologyConstruction.m 保持一致）
 params3_3.startPos = [100, 1600,  800];
 params3_3.goalPos  = [1800,  300, 1200];
 params3_3.startVel = [30,   0,  5];
@@ -203,9 +203,9 @@ init.endpointStates = endpointStates;
 init.plannerConfig  = cfg;
 init.section3_3     = params3_3;
 
-save(fullfile(thisDir, 'result_3_2.mat'), 'init');
+save(fullfile(thisDir, 'PaperSec3_2_Initialization.mat'), 'init');
 
 fprintf('Section 3.2 initialization finished.\n');
-fprintf('Parameters saved to tests/result_3_2_initialization.mat\n');
+fprintf('Parameters saved to tests/PaperSec3_2_Initialization.mat\n');
 
 

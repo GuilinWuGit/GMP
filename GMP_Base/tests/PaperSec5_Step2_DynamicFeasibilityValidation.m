@@ -1,4 +1,4 @@
-% test_Section5_Step2_Dynamic_Feasibility - Section 5 Step 2: Dynamic Feasibility Validation
+% PaperSec5_Step2_DynamicFeasibilityValidation - Section 5 Step 2: Dynamic Feasibility Validation
 %
 % 功能：
 %   验证GMP方法的"100%动力学可行性"论点
@@ -12,7 +12,7 @@
 % 输出：
 %   - 统计报告：成功率、约束满足率、失败原因分析
 %   - 可视化：约束满足情况、失败用例分析、统计图表
-%   - 保存结果到 section5_step2_results.mat
+%   - 保存结果到 PaperSec5_Step2_DynamicFeasibilityResults.mat
 
 clear; clc; close all;
 
@@ -29,9 +29,9 @@ projRoot = fileparts(thisDir);
 srcDir   = fullfile(projRoot, 'src');
 addpath(srcDir);
 
-setupFile = fullfile(thisDir, 'section5_setup.mat');
+setupFile = fullfile(thisDir, 'PaperSec5_Step1_ExperimentSetup.mat');
 if ~exist(setupFile, 'file')
-    error('section5_setup.mat not found. Please run test_Section5_Step1_Setup.m first.');
+    error('PaperSec5_Step1_ExperimentSetup.mat not found. Please run PaperSec5_Step1_ExperimentSetup.m first.');
 end
 
 load(setupFile, 'section5_setup');
@@ -84,7 +84,7 @@ fprintf('  Selected level for validation: %s (obstacle-free environment)\n', sel
 
 % 加载对应级别的障碍物和测试用例
 if ~isfield(section5_setup, 'obstacle_configs')
-    error(['section5_setup.mat is outdated. Please run test_Section5_Step1_Setup.m first to generate the updated configuration file with obstacle_configs field.']);
+    error(['PaperSec5_Step1_ExperimentSetup.mat is outdated. Please run PaperSec5_Step1_ExperimentSetup.m first to generate the updated configuration file with obstacle_configs field.']);
 end
 
 obstacles = section5_setup.obstacle_configs.(selected_level);
@@ -120,7 +120,7 @@ if numTestCases > 0
             firstStart(1), firstStart(2), firstStart(3));
         fprintf('      Goal:  [%.1f, %.1f, %.1f] m (expected: X:800~1000, Y:0~200, Z:700~900)\n', ...
             firstGoal(1), firstGoal(2), firstGoal(3));
-        fprintf('    → Please run test_Section5_Step1_Setup.m to regenerate the configuration file.\n');
+        fprintf('    → Please run PaperSec5_Step1_ExperimentSetup.m to regenerate the configuration file.\n');
     else
         fprintf('    ✓ Test case distribution verified (matches expected ranges)\n');
     end
@@ -1632,7 +1632,7 @@ end
 %% ================= 7. 保存验证结果 =================
 fprintf('[Step 7] Saving dynamic feasibility validation results ...\n');
 
-saveFile = fullfile(thisDir, 'section5_step2_results.mat');
+saveFile = fullfile(thisDir, 'PaperSec5_Step2_DynamicFeasibilityResults.mat');
 
 % 保存验证结果和相关配置
 step2_results = struct();

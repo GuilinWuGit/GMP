@@ -28,7 +28,7 @@ numAngularV = 20;             % 垂直方向角度采样数
 voxelSize = 2.0;              % 体素大小 (m) - 减小以提高轮廓检测精度和分辨率
 
 % % 以下参数优先从3.3加载，如果加载失败才使用默认值（作为回退）
-% % 默认值仅在没有result_3_3_trajectory.mat时使用
+% % 默认值仅在没有PaperSec3_3_TimeParameterizedTrajectory.mat时使用
 % workspaceX_default = [0, 2000];
 % workspaceY_default = [0, 2000];
 % workspaceZ_default = [0, 2000];
@@ -67,9 +67,9 @@ startVel = [];
 goalVel = [];
 
 % 首先尝试从 Show_Steps_3_3.m 保存的结果中加载轨迹
-result_3_3_file = fullfile(thisDir, 'result_3_3_trajectory.mat');
+result_3_3_file = fullfile(thisDir, 'PaperSec3_3_TimeParameterizedTrajectory.mat');
 if exist(result_3_3_file, 'file')
-    fprintf('  ✓ Found result_3_3_trajectory.mat, loading selected trajectory from Show_Steps_3_3.m ...\n');
+    fprintf('  ✓ Found PaperSec3_3_TimeParameterizedTrajectory.mat, loading selected trajectory from Show_Steps_3_3.m ...\n');
     try
         loaded = load(result_3_3_file, 'result_3_3');
         if isfield(loaded, 'result_3_3') && isfield(loaded.result_3_3, 'path_ideal')
@@ -142,7 +142,7 @@ if exist(result_3_3_file, 'file')
             error('result_3_3 结构体中缺少 path_ideal 字段，将重新生成');
         end
     catch ME
-        warning('加载 result_3_3_trajectory.mat 失败: %s\n将使用默认值并重新生成路径...', ME.message);
+        warning('加载 PaperSec3_3_TimeParameterizedTrajectory.mat 失败: %s\n将使用默认值并重新生成路径...', ME.message);
         % 使用默认值
         path_ideal = [];
         obstacleBox_from_3_3 = [];
@@ -156,7 +156,7 @@ if exist(result_3_3_file, 'file')
         goalVel  = goalVel_default;
     end
 else
-    fprintf('  ⚠ result_3_3_trajectory.mat not found, will use default values and generate new path\n');
+    fprintf('  ⚠ PaperSec3_3_TimeParameterizedTrajectory.mat not found, will use default values and generate new path\n');
     fprintf('    提示：建议先运行 Show_Steps_3_3.m 以生成并保存最优轨迹\n');
     path_ideal = [];
     workspaceX = workspaceX_default;
@@ -689,7 +689,7 @@ if exist('obstacle', 'var') && ~isempty(obstacle)
         end
     end
     
-saveFile_3_4 = fullfile(thisDir, 'result_3_4_trajectory.mat');
+saveFile_3_4 = fullfile(thisDir, 'PaperSec3_4_GeometricConflictDetectionResults.mat');
 save(saveFile_3_4, 'result_3_4', '-v7.3');
 fprintf('  Saved to: %s\n', saveFile_3_4);
 
